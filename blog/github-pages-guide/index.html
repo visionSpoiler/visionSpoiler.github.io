@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub Pages 배포 가이드 · 테스트 사이트</title>
+<link rel="icon" href="../../assets/img/logo.svg">
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body data-section="blog">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../"><img src="../../assets/img/logo.svg" alt="">테스트 사이트</a>
+    <nav class="nav">
+      <a href="../../" data-nav="home">홈</a>
+      <a href="../../about/" data-nav="about">소개</a>
+      <a href="../../projects/" data-nav="projects">프로젝트</a>
+      <a href="../../blog/" data-nav="blog">블로그</a>
+      <a href="../../status/" data-nav="status">경로 점검</a>
+      <a href="../../contact/" data-nav="contact">문의</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../../">홈</a> › <a href="../">블로그</a> › GitHub Pages 배포 가이드</div>
+    <article class="post">
+      <p class="meta">2026-12-12 · <span class="tag">가이드</span></p>
+      <h1>GitHub Pages로 정적 사이트 배포하기</h1>
+      <h2>1. 저장소 준비</h2>
+      <p>저장소 루트에 <code>index.html</code>이 있어야 합니다. 하위 페이지는 <code>폴더/index.html</code>로 만들면 됩니다.</p>
+      <h2>2. Pages 설정</h2>
+      <p>저장소 <b>Settings → Pages → Source</b>를 <b>GitHub Actions</b>로 지정합니다.</p>
+      <h2>3. 워크플로</h2>
+<pre>- name: Upload artifact
+  uses: actions/upload-pages-artifact@v3
+  with:
+    path: &#39;.&#39;   # 저장소 전체 업로드</pre>
+      <h2>4. 팁</h2>
+      <p>루트에 <code>.nojekyll</code> 파일을 두면 Jekyll 처리를 건너뛰고, <code>404.html</code>을 두면 없는 경로에서 자동으로 보여집니다.</p>
+    </article>
+    <div class="post-nav">
+      <a class="btn ghost" href="../hello-world/">← 이전 글</a>
+      <a class="btn" href="../">목록 →</a>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 테스트 사이트 · GitHub Pages 정적 호스팅</span>
+    <span>현재 경로: <code data-current-path></code></span>
+  </div>
+</footer>
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

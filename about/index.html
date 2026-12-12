@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>소개 · 테스트 사이트</title>
+<link rel="icon" href="../assets/img/logo.svg">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-section="about">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/img/logo.svg" alt="">테스트 사이트</a>
+    <nav class="nav">
+      <a href="../" data-nav="home">홈</a>
+      <a href="../about/" data-nav="about">소개</a>
+      <a href="../projects/" data-nav="projects">프로젝트</a>
+      <a href="../blog/" data-nav="blog">블로그</a>
+      <a href="../status/" data-nav="status">경로 점검</a>
+      <a href="../contact/" data-nav="contact">문의</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../">홈</a> › 소개</div>
+    <h1>소개</h1>
+    <p class="lead">GitHub Pages 배포를 연습하기 위한 테스트용 정적 사이트입니다.</p>
+    <article class="post">
+      <h2 style="margin-top:0">이 사이트는</h2>
+      <p>빌드 도구 없이 순수 HTML, CSS, JavaScript로만 구성되어 있어요. 각 경로는 <code>폴더/index.html</code> 구조로 되어 있어서 <code>/about/</code>처럼 깔끔한 주소로 접근할 수 있습니다.</p>
+      <h2>사용한 것</h2>
+      <p><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Vanilla JS</span><span class="tag">GitHub Actions</span><span class="tag">GitHub Pages</span></p>
+      <h2>폴더 구조</h2>
+<pre>site/
+├── index.html            → /
+├── about/index.html      → /about/
+├── projects/index.html   → /projects/
+│   └── lunch-picker/     → /projects/lunch-picker/
+├── blog/index.html       → /blog/
+│   ├── hello-world/      → /blog/hello-world/
+│   └── github-pages-guide/
+├── status/index.html     → /status/
+├── contact/index.html    → /contact/
+├── 404.html              → 없는 경로
+└── assets/ (css, js, img)</pre>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 테스트 사이트 · GitHub Pages 정적 호스팅</span>
+    <span>현재 경로: <code data-current-path></code></span>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

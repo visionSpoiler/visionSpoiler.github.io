@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>홈 · 테스트 사이트</title>
+<link rel="icon" href="assets/img/logo.svg">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-section="home">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href=""><img src="assets/img/logo.svg" alt="">테스트 사이트</a>
+    <nav class="nav">
+      <a href="" data-nav="home">홈</a>
+      <a href="about/" data-nav="about">소개</a>
+      <a href="projects/" data-nav="projects">프로젝트</a>
+      <a href="blog/" data-nav="blog">블로그</a>
+      <a href="status/" data-nav="status">경로 점검</a>
+      <a href="contact/" data-nav="contact">문의</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <h1>안녕하세요 👋<br>정적 웹페이지 테스트 사이트입니다</h1>
+      <p class="lead">HTML · CSS · JS만으로 만든 여러 경로의 페이지가 GitHub Pages에서 잘 동작하는지 확인하는 사이트예요.</p>
+      <a class="btn" href="projects/">프로젝트 보기</a>
+      <a class="btn ghost" href="status/">경로 점검하기</a>
+    </section>
+
+    <h2>둘러보기</h2>
+    <div class="grid">
+      <a class="card" href="about/"><div class="icon">🙋</div><h3>소개</h3><p>이 사이트와 만든 사람에 대해</p></a>
+      <a class="card" href="projects/"><div class="icon">🧪</div><h3>프로젝트</h3><p>점심 메뉴 추천기 등 작은 실험들</p></a>
+      <a class="card" href="blog/"><div class="icon">📝</div><h3>블로그</h3><p>중첩 경로로 만든 글 목록</p></a>
+      <a class="card" href="status/"><div class="icon">✅</div><h3>경로 점검</h3><p>모든 페이지가 열리는지 자동 확인</p></a>
+      <a class="card" href="contact/"><div class="icon">✉️</div><h3>문의</h3><p>정적 폼 동작 예시</p></a>
+      <a class="card" href="this-page-does-not-exist/"><div class="icon">🚧</div><h3>404 테스트</h3><p>없는 경로로 이동해 보기</p></a>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 테스트 사이트 · GitHub Pages 정적 호스팅</span>
+    <span>현재 경로: <code data-current-path></code></span>
+  </div>
+</footer>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

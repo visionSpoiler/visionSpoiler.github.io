@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>경로 점검 · 테스트 사이트</title>
+<link rel="icon" href="../assets/img/logo.svg">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-section="status">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/img/logo.svg" alt="">테스트 사이트</a>
+    <nav class="nav">
+      <a href="../" data-nav="home">홈</a>
+      <a href="../about/" data-nav="about">소개</a>
+      <a href="../projects/" data-nav="projects">프로젝트</a>
+      <a href="../blog/" data-nav="blog">블로그</a>
+      <a href="../status/" data-nav="status">경로 점검</a>
+      <a href="../contact/" data-nav="contact">문의</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../">홈</a> › 경로 점검</div>
+    <h1>경로 점검</h1>
+    <p class="lead">사이트의 모든 경로를 요청해서 정상적으로 열리는지 확인합니다.</p>
+    <table>
+      <thead><tr><th>경로</th><th>설명</th><th>결과</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="meta" id="summary" style="margin-top:12px"></p>
+    <script>
+      var ROUTES = [
+        ["../", "홈", 200], ["../about/", "소개", 200], ["../projects/", "프로젝트 목록", 200],
+        ["../projects/lunch-picker/", "점심 추천기", 200], ["../blog/", "블로그 목록", 200],
+        ["../blog/hello-world/", "블로그 글 1", 200], ["../blog/github-pages-guide/", "블로그 글 2", 200],
+        ["../contact/", "문의", 200], ["../assets/css/style.css", "스타일시트", 200],
+        ["../assets/js/main.js", "공통 스크립트", 200], ["../assets/img/logo.svg", "로고", 200],
+        ["../no-such-page/", "없는 경로 (404 기대)", 404]
+      ];
+      var tbody = document.getElementById("rows"), pass = 0, done = 0;
+      ROUTES.forEach(function (r) {
+        var tr = document.createElement("tr");
+        var url = new URL(r[0], location.href);
+        tr.innerHTML = "<td><a href=\"" + r[0] + "\"><code>" + url.pathname + "</code></a></td><td>" + r[1] + "</td><td class=\"pending\">확인 중…</td>";
+        tbody.appendChild(tr);
+        var cell = tr.lastChild;
+        fetch(url, { cache: "no-store" }).then(function (res) { return res.status; }, function () { return 0; })
+          .then(function (status) {
+            var ok = status === r[2];
+            if (ok) pass++;
+            cell.className = ok ? "ok" : "bad";
+            cell.textContent = (ok ? "✔ " : "✘ ") + (status || "요청 실패");
+            if (++done === ROUTES.length)
+              document.getElementById("summary").textContent = ROUTES.length + "개 중 " + pass + "개 통과";
+          });
+      });
+    </script>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 테스트 사이트 · GitHub Pages 정적 호스팅</span>
+    <span>현재 경로: <code data-current-path></code></span>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
